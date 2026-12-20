@@ -90,7 +90,7 @@ jobs:
             CPPFLAGS="-Isrc -I$TYRA_DIR/engine/inc -isystem $PS2SDK/ee/include -isystem $PS2SDK/common/include -isystem $GSKIT/include" \
             CXXFLAGS="-O2 -Wall -std=c++17 -Wno-unused-variable" 2>&1 | tee /tmp/build.log || {
             echo "=== PRIMEIROS ERROS ==="
-            grep -n -C 4 "error:" /tmp/build.log | head -n 60 || tail -n 60 /tmp/build.log
+            grep -n -C 5 -E "error:|undefined reference|No such file|collect2" /tmp/build.log || true; echo "--- TAIL ---"; tail -n 80 /tmp/build.log
             exit 1
           }
             ls -la
