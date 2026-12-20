@@ -24,12 +24,16 @@ jobs:
           which ee-g++ || true
           ls -la $PS2SDK || true
 
-      - name: Fetch Tyra Engine (if not vendored)
-        run: |
-          if [ ! -d "external/tyra" ]; then
-            mkdir -p external
-            git clone --depth 1 https://github.com/h4570/tyra.git external/tyra
-          fi
+      - name: Fetch Tyra engine
+    run: |
+      set -e
+      if [ ! -d "external/tyra" ]; then
+        mkdir -p external
+        curl -fsSL "https://github.com/h4570/tyra/archive/refs/heads/master.tar.gz" -o /tmp/tyra.tar.gz
+        mkdir -p /tmp/tyra_src
+        tar -xzf /tmp/tyra.tar.gz -C /tmp/tyra_src --strip-components=1
+        mv /tmp/tyra_src external/tyra
+      fi
 
       - name: Build ELF
         env:
