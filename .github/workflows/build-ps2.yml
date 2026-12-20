@@ -1,0 +1,52 @@
+name: Build Sun Sunny 2 (PS2 / Tyra)
+
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ps2dev/ps2dev:latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Check PS2DEV environment
+        run: |
+          export PS2DEV=/usr/local/ps2dev
+          export PS2SDK=$PS2DEV/ps2sdk
+          export GSKIT=$PS2DEV/gsKit
+          export PATH=$PS2DEV/bin:$PS2DEV/ee/bin:$PS2DEV/iop/bin:$PATH
+          which ee-g++ || true
+          ls -la $PS2SDK || true
+
+      - name: Fetch Tyra Engine (if not vendored)
+        run: |
+          if [ ! -d "external/tyra" ]; then
+            mkdir -p external
+            git clone --depth 1 https://github.com/h4570/tyra.git external/tyra
+          fi
+
+      - name: Build ELF
+        env:
+          PS2DEV: /usr/local/ps2dev
+          PS2SDK: /usr/local/ps2dev/ps2sdk
+          GSKIT: /usr/local/ps2dev/gsKit
+          TYRA_DIR: ${{ github.workspace }}/external/tyra
+          PATH: /usr/local/ps2dev/bin:/usr/local/ps2dev/ee/bin:/usr/local/ps2dev/iop/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+        run: |
+          make clean || true
+          make -j$(nproc)
+
+      - name: Upload PS2 ELF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sun-sunny-2-ps2-elf
+          path: build/sun_sunny_2.elf
+

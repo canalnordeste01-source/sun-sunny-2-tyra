@@ -1,0 +1,36 @@
+#include "tyra_glue.h"
+#include <kernel.h>
+#include <sifrpc.h>
+#include <stdio.h>
+
+void tyra_glue_init() {
+    SifInitRpc(0);
+    printf("[TYRA GLUE] Outlaw Logic runtime initialized.\n");
+}
+
+void tyra_glue_poll_input(InputState* out) {
+    if (!out) return;
+    out->move_x = 0.0f;
+    out->move_z = 1.0f;
+    out->up = false;
+    out->down = false;
+    out->cross = true;
+    out->triangle = true;
+    out->pedal = true;
+    out->hop = false;
+    out->sprint = false;
+}
+
+void tyra_glue_begin_frame() {
+    // Gancho para Tyra Engine renderer->beginFrame()
+}
+
+void tyra_glue_end_frame() {
+    // Gancho para Tyra Engine renderer->endFrame()
+    RotateThreadReadyQueue(0);
+}
+
+void tyra_glue_log(const char* msg) {
+    printf("%s\n", msg);
+}
+
