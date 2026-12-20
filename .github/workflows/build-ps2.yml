@@ -87,5 +87,9 @@ jobs:
           fi
 
           "$MAKE_BIN" CXX="$EE_CXX" \
-            CPPFLAGS="-Isrc -I$TYRA_DIR/engine/inc $SDK_INC" \
-            CXXFLAGS="-O2 -Wall -std=c++17 -Isrc -I$TYRA_DIR/engine/inc $SDK_INC"
+            CPPFLAGS="-Isrc -I$TYRA_DIR/engine/inc -isystem $PS2SDK/ee/include -isystem $PS2SDK/common/include -isystem $GSKIT/include" \
+            CXXFLAGS="-O2 -Wall -std=c++17 -Wno-unused-variable" 2>&1 | tee /tmp/build.log || {
+            echo "=== PRIMEIROS ERROS ==="
+            grep -n -C 4 "error:" /tmp/build.log | head -n 60 || tail -n 60 /tmp/build.log
+            exit 1
+          }
