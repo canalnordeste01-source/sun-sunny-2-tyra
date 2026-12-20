@@ -105,5 +105,12 @@ float py=g_player.y+(g_player.on_bike?0.55f:0);
 g_paint_style=PAINT_LEO_PANTS; tyra_glue_draw_box(g_player.x,py+0.55f,g_player.z,0.65f,1.1f,0.45f,g_player.yaw);
 g_paint_style=PAINT_LEO_SHIRT; tyra_glue_draw_box(g_player.x,py+1.55f,g_player.z,0.75f,0.95f,0.55f,g_player.yaw);
 }
-void tyra_glue_end_frame() { if(!g_frame_open)return; g_frame_open=false; RotateThreadReadyQueue(0); }
+extern "C" {
+int RotateThreadReadyQueue(int prio);
+}
+void tyra_glue_end_frame() {
+  if (!g_frame_open) return;
+  g_frame_open = false;
+  RotateThreadReadyQueue(0);
+}
 void tyra_glue_log(const char* msg) { printf("%s\n", msg); }
