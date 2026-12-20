@@ -2,7 +2,7 @@ name: Build Sun Sunny 2 (PS2 / Tyra)
 
 on:
   push:
-    branches: [ "**" ]
+    branches: ["**"]
   workflow_dispatch:
 
 jobs:
@@ -26,14 +26,14 @@ jobs:
 
       - name: Fetch Tyra engine
         run: |
-      set -e
-      if [ ! -d "external/tyra" ]; then
-        mkdir -p external
-        curl -fsSL "https://github.com/h4570/tyra/archive/refs/heads/master.tar.gz" -o /tmp/tyra.tar.gz
-        mkdir -p /tmp/tyra_src
-        tar -xzf /tmp/tyra.tar.gz -C /tmp/tyra_src --strip-components=1
-        mv /tmp/tyra_src external/tyra
-      fi
+          set -e
+          if [ ! -d "external/tyra" ]; then
+            mkdir -p external
+            curl -fsSL "https://github.com/h4570/tyra/archive/refs/heads/master.tar.gz" -o /tmp/tyra.tar.gz
+            mkdir -p /tmp/tyra_src
+            tar -xzf /tmp/tyra.tar.gz -C /tmp/tyra_src --strip-components=1
+            mv /tmp/tyra_src external/tyra
+          fi
 
       - name: Build ELF
         env:
@@ -43,12 +43,4 @@ jobs:
           TYRA_DIR: ${{ github.workspace }}/external/tyra
           PATH: /usr/local/ps2dev/bin:/usr/local/ps2dev/ee/bin:/usr/local/ps2dev/iop/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
         run: |
-          make clean || true
-          make -j$(nproc)
-
-      - name: Upload PS2 ELF artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: sun-sunny-2-ps2-elf
-          path: build/sun_sunny_2.elf
-
+          make
