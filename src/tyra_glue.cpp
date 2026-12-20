@@ -1,3 +1,4 @@
+#include <tamtypes.h>
 #include "tyra_glue.h"
 #include "player.h"
 #include "bike.h"
