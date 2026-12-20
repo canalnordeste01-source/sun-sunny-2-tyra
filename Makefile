@@ -16,7 +16,7 @@ directories:
 	mkdir -p build
 
 build/%.o: $(SRC_DIRS)/%.cpp
-	ee-g++ $(EE_CXXFLAGS) -c $< -o $@
+	ee-g++ $(EE_CXXFLAGS) -I$(PS2SDK)/ee/include -I$(PS2SDK)/common/include -I$(GSKIT)/include $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
 
 $(EE_BIN): $(CXX_OBJS)
 	ee-g++ $(EE_CXXFLAGS) $(CXX_OBJS) $(EE_LDFLAGS) -o $@ $(EE_LIBS)
