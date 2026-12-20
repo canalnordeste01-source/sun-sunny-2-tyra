@@ -68,6 +68,7 @@ void push_quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, float shade) { push_tri(a,b,c,sha
 
 static inline void tyra_glue_draw_box(float, float, float, float, float, float, int) {}
 
+void tyra_glue_draw_ground_strip(float x0, float z0, float x1, float z1, float y);
 void draw_sun_city() {
 float z0=g_player.z-40, z1=g_player.z+240;
 g_paint_style=PAINT_ROAD; tyra_glue_draw_ground_strip(-11,z0,11,z1,0);
