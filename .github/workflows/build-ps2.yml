@@ -28,12 +28,22 @@ jobs:
         run: |
           set -e
           if [ ! -d "external/tyra" ]; then
-            mkdir -p external
-            curl -fsSL "https://github.com/h4570/tyra/archive/refs/heads/master.tar.gz" -o /tmp/tyra.tar.gz
-            mkdir -p /tmp/tyra_src
-            tar -xzf /tmp/tyra.tar.gz -C /tmp/tyra_src --strip-components=1
-            mv /tmp/tyra_src external/tyra
+          mkdir -p external /tmp/tyra_src
+          URL="https://github.com/h4570/tyra/archive/refs/heads/master.tar.gz"
+          if command -v curl >/dev/null 2>&1; then
+          curl -fsSL "$URL" -o /tmp/tyra.tar.gz
+          elif command -v wget >/dev/null 2>&1; then
+          wget -qO /tmp/tyra.tar.gz "$URL"
+          elif command -v python3 >/dev/null 2>&1; then
+          python3 -c "import urllib.request; urllib.request.urlretrieve('$URL', '/tmp/tyra.tar.gz')"
+          else
+          echo "Sem curl, wget ou python3 no contentor" >&2
+          exit 1
           fi
+          tar -xzf /tmp/tyra.tar.gz -C /tmp/tyra_src --strip-components=1
+          mv /tmp/tyra_src external/tyra
+          fi
+
 
       - name: Build ELF
         env:
