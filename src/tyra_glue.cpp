@@ -65,6 +65,8 @@ g_tri_queue[g_tri_count++] = {x0,y0,z0,x1,y1,z1,x2,y2,z2,(z0+z1+z2)/3.0f,resolve
 }
 void push_quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, float shade) { push_tri(a,b,c,shade); push_tri(a,c,d,shade); }
 
+static inline void tyra_glue_draw_box(float, float, float, float, float, float, int) {}
+
 void draw_sun_city() {
 float z0=g_player.z-40, z1=g_player.z+240;
 g_paint_style=PAINT_ROAD; tyra_glue_draw_ground_strip(-11,z0,11,z1,0);
