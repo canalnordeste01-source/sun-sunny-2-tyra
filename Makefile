@@ -8,7 +8,7 @@ TYRA_DIR ?= external/tyra
 
 EE_CXXFLAGS += -O2 -Wall -std=c++17 -Isrc -I$(TYRA_DIR)/engine/inc
 EE_LDFLAGS  += -L$(PS2SDK)/ee/lib
-EE_LIBS     += -lc -lkernel -lsyscall -lm
+EE_LIBS     += -lc -lkernel -lm
 
 all: directories $(EE_BIN)
 

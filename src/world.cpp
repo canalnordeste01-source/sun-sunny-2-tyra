@@ -11,6 +11,7 @@ enum GameState {
     STATE_OPEN_WORLD
 };
 
+#if 0
 int main() {
     tyra_glue_init();
     menu_init();
@@ -67,4 +68,5 @@ int main() {
 
     return 0;
 }
+#endif
 
