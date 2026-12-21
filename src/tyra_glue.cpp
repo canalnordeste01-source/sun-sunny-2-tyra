@@ -95,6 +95,35 @@ auto r=[&](float x,float y,float z)->Vec3{return{cx+x*c+z*s,cy+y,cz-x*s+z*c};};
 Vec3 a=r(-hx,-hy,-hz),b=r(hx,-hy,-hz),d=r(hx,-hy,hz),e=r(-hx,-hy,hz),f=r(-hx,hy,-hz),g=r(hx,hy,-hz),h=r(hx,hy,hz),i=r(-hx,hy,hz);
 push_quad(i,h,g,f,1.15f); push_quad(e,d,h,i,1.0f); push_quad(b,a,f,g,0.85f); push_quad(a,e,i,f,0.92f); push_quad(d,b,g,h,0.78f);
 }
+static void draw_bike_and_leo(float py) {
+    const float cy = cosf(g_bike.yaw);
+    const float sy = sinf(g_bike.yaw);
+    auto part = [&](float lx, float ly, float lz, float sx, float sy_sz, float sz, int style, float yaw) {
+        const float wx = g_bike.x + (lx * cy - lz * sy);
+        const float wz = g_bike.z + (lx * sy + lz * cy);
+        g_paint_style = style;
+        tyra_glue_draw_box(wx, g_bike.y + ly, wz, sx, sy_sz, sz, yaw);
+    };
+        part(0.0f, 0.34f, -0.68f, 0.14f, 0.68f, 0.68f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 0.34f,  0.68f, 0.14f, 0.68f, 0.68f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 0.56f, -0.15f, 0.10f, 0.10f, 0.95f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 0.52f, -0.35f, 0.08f, 0.42f, 0.08f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 0.54f,  0.42f, 0.09f, 0.46f, 0.09f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 0.78f, -0.38f, 0.20f, 0.09f, 0.32f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 0.84f,  0.44f, 0.07f, 0.34f, 0.07f, PAINT_BIKE, g_bike.yaw);
+        part(0.0f, 1.00f,  0.44f, 0.68f, 0.07f, 0.07f, PAINT_BIKE, g_bike.yaw);
+    }
+    g_paint_style = PAINT_LEO_PANTS;
+    tyra_glue_draw_box(g_player.x - 0.16f, py + 0.22f, g_player.z, 0.18f, 0.44f, 0.24f, g_player.yaw);
+    tyra_glue_draw_box(g_player.x + 0.16f, py + 0.22f, g_player.z, 0.18f, 0.44f, 0.24f, g_player.yaw);
+    tyra_glue_draw_box(g_player.x - 0.16f, py + 0.68f, g_player.z, 0.20f, 0.52f, 0.22f, g_player.yaw);
+    tyra_glue_draw_box(g_player.x + 0.16f, py + 0.68f, g_player.z, 0.20f, 0.52f, 0.22f, g_player.yaw);
+    g_paint_style = PAINT_LEO_SHIRT;
+    tyra_glue_draw_box(g_player.x,          py + 1.28f, g_player.z, 0.52f, 0.58f, 0.28f, g_player.yaw);
+    tyra_glue_draw_box(g_player.x - 0.36f, py + 1.22f, g_player.z, 0.14f, 0.48f, 0.16f, g_player.yaw);
+    tyra_glue_draw_box(g_player.x + 0.36f, py + 1.22f, g_player.z, 0.14f, 0.48f, 0.16f, g_player.yaw);
+    tyra_glue_draw_box(g_player.x,          py + 1.76f, g_player.z, 0.30f, 0.32f, 0.30f, g_player.yaw);
+}
 void tyra_glue_begin_frame() {
 g_tri_count=0; g_frame_open=true;
 tyra_glue_set_camera(g_player.x,g_player.y,g_player.z,g_player.on_bike?g_bike.yaw:g_player.yaw);
@@ -104,10 +133,8 @@ if (g_zone==ZONE_ALLEY) {
     g_paint_style=PAINT_SIDEWALK; tyra_glue_draw_ground_strip(-6,g_player.z-20,6,g_player.z+70,0);
     g_paint_style=PAINT_ALLEY_WALL; tyra_glue_draw_box(-5.5f,5.5f,g_player.z+25,2,11,90,0); tyra_glue_draw_box(5.5f,5.5f,g_player.z+25,2,11,90,0);
 } else draw_sun_city();
-if (g_bike.spawned) { g_paint_style=PAINT_BIKE; tyra_glue_draw_box(g_bike.x,g_bike.y+0.65f,g_bike.z,0.55f,0.75f,1.85f,g_bike.yaw); }
 float py=g_player.y+(g_player.on_bike?0.55f:0);
-g_paint_style=PAINT_LEO_PANTS; tyra_glue_draw_box(g_player.x,py+0.55f,g_player.z,0.65f,1.1f,0.45f,g_player.yaw);
-g_paint_style=PAINT_LEO_SHIRT; tyra_glue_draw_box(g_player.x,py+1.55f,g_player.z,0.75f,0.95f,0.55f,g_player.yaw);
+draw_bike_and_leo(py);
 }
 extern "C" {
 int RotateThreadReadyQueue(int prio);
