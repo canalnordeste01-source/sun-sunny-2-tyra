@@ -1,4 +1,6 @@
 #include <tamtypes.h>
+#include <dmaKit.h>
+#include <gsKit.h>
 #include "tyra_glue.h"
 #include "player.h"
 #include "bike.h"
@@ -85,7 +87,19 @@ for (int i=0;i<MAX_TRAFFIC_CARS;i++) if (g_traffic[i].active) {
 }
 }
 } // namespace
-void tyra_glue_init() { SifInitRpc(0); g_tri_count=0; g_frame_open=false; printf("[TYRA GLUE] OK\n"); }
+static GSGLOBAL *gsGlobal = nullptr;
+void tyra_glue_init() {
+  if (!gsGlobal) {
+    gsGlobal = gsKit_init_global();
+    if (gsGlobal) {
+      gsGlobal->PSM = GS_PSM_CT24;
+      gsGlobal->PSMZ = GS_PSMZ_16S;
+      dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_PDE_OFF, D_CTRL_FEA_OFF, D_CTRL_FDD_ON, D_CTRL_RCYC_8, 0, 0);
+      dmaKit_chan_init(DMA_CHANNEL_GIF);
+      gsKit_init_screen(gsGlobal);
+      gsKit_mode_switch(gsGlobal, GS_ONESHOT);
+    }
+  } SifInitRpc(0); g_tri_count=0; g_frame_open=false; printf("[TYRA GLUE] OK\n"); }
 void tyra_glue_poll_input(InputState* o) { if(!o)return; memset(o,0,sizeof(*o)); o->move_z=1; o->cross=o->triangle=o->pedal=true; }
 void tyra_glue_set_camera(float x,float y,float z,float yaw) { g_cam.yaw=yaw; g_cam.pos_x=x-sinf(yaw)*11; g_cam.pos_y=y+5.2f; g_cam.pos_z=z-cosf(yaw)*11; }
 void tyra_glue_draw_ground_strip(float x0,float z0,float x1,float z1,float y) { push_quad({x0,y,z0},{x0,y,z1},{x1,y,z1},{x1,y,z0},1.0f); }
@@ -140,7 +154,33 @@ int RotateThreadReadyQueue(int prio);
 }
 void tyra_glue_end_frame() {
   if (!g_frame_open) return;
-  g_frame_open = false;
+  
+  if (gsGlobal && g_tri_count > 0) {
+    for (int i = 0; i < g_tri_count - 1; ++i) {
+      for (int j = i + 1; j < g_tri_count; ++j) {
+        if (g_tri_queue[j].depth > g_tri_queue[i].depth) {
+          ScreenTri tmp = g_tri_queue[i];
+          g_tri_queue[i] = g_tri_queue[j];
+          g_tri_queue[j] = tmp;
+        }
+      }
+    }
+    for (int i = 0; i < g_tri_count; ++i) {
+      const ScreenTri &t = g_tri_queue[i];
+      const u64 rgbaq = GS_SETREG_RGBAQ(t.color.r, t.color.g, t.color.b, t.color.a, 0x00);
+      gsKit_prim_triangle(
+          gsGlobal,
+          t.x0, t.y0, t.z0,
+          t.x1, t.y1, t.z1,
+          t.x2, t.y2, t.z2,
+          0, rgbaq
+      );
+    }
+    gsKit_queue_exec(gsGlobal);
+    gsKit_sync_flip(gsGlobal);
+    g_tri_count = 0;
+  }
+g_frame_open = false;
   RotateThreadReadyQueue(0);
 }
 void tyra_glue_log(const char* msg) { printf("%s\n", msg); }
