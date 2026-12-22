@@ -98,7 +98,7 @@ push_quad(i,h,g,f,1.15f); push_quad(e,d,h,i,1.0f); push_quad(b,a,f,g,0.85f); pus
 static void draw_bike_and_leo(float py) {
     const float cy = cosf(g_bike.yaw);
     const float sy = sinf(g_bike.yaw);
-    auto part = [&](float lx, float ly, float lz, float sx, float sy_sz, float sz, int style, float yaw) {
+    auto part = [&](float lx, float ly, float lz, float sx, float sy_sz, float sz, PaintStyle style, float yaw) {
         const float wx = g_bike.x + (lx * cy - lz * sy);
         const float wz = g_bike.z + (lx * sy + lz * cy);
         g_paint_style = style;
