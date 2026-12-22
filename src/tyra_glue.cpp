@@ -112,7 +112,6 @@ static void draw_bike_and_leo(float py) {
         part(0.0f, 0.78f, -0.38f, 0.20f, 0.09f, 0.32f, PAINT_BIKE, g_bike.yaw);
         part(0.0f, 0.84f,  0.44f, 0.07f, 0.34f, 0.07f, PAINT_BIKE, g_bike.yaw);
         part(0.0f, 1.00f,  0.44f, 0.68f, 0.07f, 0.07f, PAINT_BIKE, g_bike.yaw);
-    }
     g_paint_style = PAINT_LEO_PANTS;
     tyra_glue_draw_box(g_player.x - 0.16f, py + 0.22f, g_player.z, 0.18f, 0.44f, 0.24f, g_player.yaw);
     tyra_glue_draw_box(g_player.x + 0.16f, py + 0.22f, g_player.z, 0.18f, 0.44f, 0.24f, g_player.yaw);
