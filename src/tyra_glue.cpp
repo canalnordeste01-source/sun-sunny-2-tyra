@@ -87,6 +87,7 @@ for (int i=0;i<MAX_TRAFFIC_CARS;i++) if (g_traffic[i].active) {
 }
 }
 } // namespace
+
 static GSGLOBAL *gsGlobal = nullptr;
 void tyra_glue_init() {
   if (!gsGlobal) {
