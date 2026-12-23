@@ -176,6 +176,7 @@ void tyra_glue_end_frame() {
           rgbaq
       );
     }
+    static int s_dbg = 0; if ((s_dbg++ % 60) == 0) printf("[GS] tris=%d\n", g_tri_count);
     gsKit_queue_exec(gsGlobal);
     gsKit_sync_flip(gsGlobal);
     g_tri_count = 0;
