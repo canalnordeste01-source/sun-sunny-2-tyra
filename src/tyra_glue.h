@@ -18,3 +18,5 @@ void tyra_glue_begin_frame();
 void tyra_glue_end_frame();
 void tyra_glue_log(const char* msg);
 
+
+void tyra_glue_draw_box(float cx, float cy, float cz, float sx, float sy, float sz, float yaw);
