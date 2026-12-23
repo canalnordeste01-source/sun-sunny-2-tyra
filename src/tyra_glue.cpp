@@ -170,10 +170,10 @@ void tyra_glue_end_frame() {
       const u64 rgbaq = GS_SETREG_RGBAQ(t.color.r, t.color.g, t.color.b, t.color.a, 0x00);
       gsKit_prim_triangle_3d(
           gsGlobal,
-          t.x0, t.y0, t.z0,
-          t.x1, t.y1, t.z1,
-          t.x2, t.y2, t.z2,
-          0, rgbaq
+          t.x0, t.y0, static_cast<int>(t.z0),
+          t.x1, t.y1, static_cast<int>(t.z1),
+          t.x2, t.y2, static_cast<int>(t.z2),
+          rgbaq
       );
     }
     gsKit_queue_exec(gsGlobal);
