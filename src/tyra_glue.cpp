@@ -94,7 +94,7 @@ void tyra_glue_init() {
     if (gsGlobal) {
       gsGlobal->PSM = GS_PSM_CT24;
       gsGlobal->PSMZ = GS_PSMZ_16S;
-      dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_PDE_OFF, D_CTRL_FEA_OFF, D_CTRL_FDD_ON, D_CTRL_RCYC_8, 0, 0);
+      dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_PDE_OFF, D_CTRL_FEA_OFF, D_CTRL_MFD_OFF, D_CTRL_RCYC_8, 0, 0);
       dmaKit_chan_init(DMA_CHANNEL_GIF);
       gsKit_init_screen(gsGlobal);
       gsKit_mode_switch(gsGlobal, GS_ONESHOT);
@@ -168,7 +168,7 @@ void tyra_glue_end_frame() {
     for (int i = 0; i < g_tri_count; ++i) {
       const ScreenTri &t = g_tri_queue[i];
       const u64 rgbaq = GS_SETREG_RGBAQ(t.color.r, t.color.g, t.color.b, t.color.a, 0x00);
-      gsKit_prim_triangle(
+      gsKit_prim_triangle_3d(
           gsGlobal,
           t.x0, t.y0, t.z0,
           t.x1, t.y1, t.z1,
