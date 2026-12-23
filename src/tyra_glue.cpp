@@ -94,7 +94,7 @@ void tyra_glue_init() {
     if (gsGlobal) {
       gsGlobal->PSM = GS_PSM_CT24;
       gsGlobal->PSMZ = GS_PSMZ_16S;
-      dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_PDE_OFF, D_CTRL_FEA_OFF, D_CTRL_MFD_OFF, D_CTRL_RCYC_8, 0, 0);
+      dmaKit_init(D_CTRL_RELE_ON, D_CTRL_MFD_OFF, D_CTRL_STS_UNSPEC, D_CTRL_STD_OFF, D_CTRL_RCYC_8, 1 << DMA_CHANNEL_GIF);
       dmaKit_chan_init(DMA_CHANNEL_GIF);
       gsKit_init_screen(gsGlobal);
       gsKit_mode_switch(gsGlobal, GS_ONESHOT);
