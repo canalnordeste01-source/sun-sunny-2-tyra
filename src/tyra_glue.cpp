@@ -155,7 +155,10 @@ int RotateThreadReadyQueue(int prio);
 void tyra_glue_end_frame() {
   if (!g_frame_open) return;
   
-  if (gsGlobal && g_tri_count > 0) {
+  if (gsGlobal) {
+gsKit_clear(gsGlobal, GS_SETREG_RGBAQ(0x28, 0x58, 0x98, 0x80, 0x00));
+}
+if (gsGlobal && g_tri_count > 0) {
     for (int i = 0; i < g_tri_count - 1; ++i) {
       for (int j = i + 1; j < g_tri_count; ++j) {
         if (g_tri_queue[j].depth > g_tri_queue[i].depth) {
