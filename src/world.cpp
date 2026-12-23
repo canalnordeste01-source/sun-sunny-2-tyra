@@ -82,6 +82,8 @@ void world_update_alley(float player_x, float player_z, bool on_bike) {
 }
 void world_enter_sun_city() {}
 void world_update_sun_city(float player_z) {
+    if (player_z < -120.0f) { /* cruzamento / rampa Sun City */ }
+    extern float g_player_x; if (g_player_x < -14.0f) g_player_x = -14.0f; if (g_player_x > 14.0f) g_player_x = 14.0f;
     (void)player_z;
 }
 void world_draw() {}
