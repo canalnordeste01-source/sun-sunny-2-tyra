@@ -7,8 +7,8 @@ CXX_OBJS = $(patsubst $(SRC_DIRS)/%.cpp, build/%.o, $(CXX_SRCS))
 TYRA_DIR ?= external/tyra
 
 EE_CXXFLAGS += -O2 -Wall -std=c++17 -Isrc -I$(TYRA_DIR)/engine/inc
-EE_LDFLAGS  += -L$(PS2SDK)/ee/lib
-EE_LIBS     += -lc -lkernel -lm
+EE_LDFLAGS  += -L$(PS2SDK)/ee/lib -L/usr/local/ps2dev/gsKit/lib
+EE_LIBS     += -lgskit -ldmakit -lc -lkernel -lm
 
 all: directories $(EE_BIN)
 
