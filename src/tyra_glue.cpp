@@ -173,9 +173,9 @@ if (gsGlobal && g_tri_count > 0) {
       const u64 rgbaq = GS_SETREG_RGBAQ(t.color.r, t.color.g, t.color.b, t.color.a, 0x00);
       gsKit_prim_triangle_3d(
           gsGlobal,
-          t.x0, t.y0, static_cast<int>(t.z0),
-          t.x1, t.y1, static_cast<int>(t.z1),
-          t.x2, t.y2, static_cast<int>(t.z2),
+          t.x0, t.y0, 1 + (int)(((t.z0 - g_cam.near_z) / (g_cam.far_z - g_cam.near_z)) * 65530.0f),
+          t.x1, t.y1, 1 + (int)(((t.z1 - g_cam.near_z) / (g_cam.far_z - g_cam.near_z)) * 65530.0f),
+          t.x2, t.y2, 1 + (int)(((t.z2 - g_cam.near_z) / (g_cam.far_z - g_cam.near_z)) * 65530.0f),
           rgbaq
       );
     }
