@@ -169,7 +169,8 @@ if (gsGlobal && g_tri_count > 0) {
         }
       }
     }
-    for (int i = 0; i < g_tri_count; ++i) {
+    gsKit_prim_triangle_3d(gsGlobal, 320.0f, 80.0f, 1, 140.0f, 380.0f, 1, 500.0f, 380.0f, 1, GS_SETREG_RGBAQ(0xE0, 0x20, 0x20, 0x80, 0x00));
+      for (int i = 0; i < g_tri_count; ++i) {
       const ScreenTri &t = g_tri_queue[i];
       const u64 rgbaq = GS_SETREG_RGBAQ(t.color.r, t.color.g, t.color.b, t.color.a, 0x00);
       gsKit_prim_triangle_3d(
