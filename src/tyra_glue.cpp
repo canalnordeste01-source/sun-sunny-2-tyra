@@ -71,18 +71,27 @@ void push_quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, float shade) { push_tri(a,b,c,sha
 
 
 void draw_sun_city() {
-float z0=g_player.z-40, z1=g_player.z+240;
-g_paint_style=PAINT_ROAD; tyra_glue_draw_ground_strip(-11,z0,11,z1,0);
-g_paint_style=PAINT_SIDEWALK; tyra_glue_draw_ground_strip(11,z0,22,z1,0.2f);
-g_paint_style=PAINT_SAND; tyra_glue_draw_ground_strip(22,z0,62,z1,-0.3f);
-g_paint_style=PAINT_OCEAN; tyra_glue_draw_ground_strip(62,z0,190,z1,-1.2f);
-for (int i=-2;i<10;i++) {
-    float h=14+((i*7)%18); g_paint_style=PAINT_BUILDING_A; g_paint_seed=i; tyra_glue_draw_box(-16.5f,h*0.5f,g_player.z+i*28,9.5f,h,14,0);
-    h=10+((i*11)%14); g_paint_style=PAINT_BUILDING_B; tyra_glue_draw_box(15.5f,h*0.5f,g_player.z+i*32,8,h,13,0);
+const float base_z = floorf(g_player.z / 20.0f) * 20.0f;
+for (float z = base_z - 20.0f; z < base_z + 180.0f; z += 20.0f) {
+float z_next = z + 20.0f;
+g_paint_style = PAINT_ROAD;     tyra_glue_draw_ground_strip(-11.0f, z, 11.0f, z_next, 0.0f);
+g_paint_style = PAINT_SIDEWALK; tyra_glue_draw_ground_strip(11.0f, z, 18.0f, z_next, 0.2f);
+g_paint_style = PAINT_SAND;     tyra_glue_draw_ground_strip(18.0f, z, 55.0f, z_next, -0.3f);
+g_paint_style = PAINT_OCEAN;    tyra_glue_draw_ground_strip(55.0f, z, 160.0f, z_next, -1.2f);
 }
-for (int i=0;i<MAX_TRAFFIC_CARS;i++) if (g_traffic[i].active) {
-    g_paint_style=PAINT_CAR; g_paint_seed=g_traffic[i].color_id;
-    tyra_glue_draw_box(g_traffic[i].x,1,g_traffic[i].z,2.2f,1.6f,4.8f,0);
+for (int i = -1; i < 6; i++) {
+float h = 14.0f + ((i * 7) % 18);
+g_paint_style = PAINT_BUILDING_A; g_paint_seed = i;
+tyra_glue_draw_box(-24.0f, h * 0.5f, g_player.z + 20.0f + i * 32.0f, 6.0f, h, 12.0f, 0.0f);
+h = 10.0f + ((i * 11) % 14);
+g_paint_style = PAINT_BUILDING_B; g_paint_seed = i;
+tyra_glue_draw_box(24.0f, h * 0.5f, g_player.z + 24.0f + i * 36.0f, 6.0f, h, 12.0f, 0.0f);
+}
+for (int i = 0; i < MAX_TRAFFIC_CARS; i++) {
+if (g_traffic[i].active) {
+  g_paint_style = PAINT_CAR; g_paint_seed = g_traffic[i].color_id;
+  tyra_glue_draw_box(g_traffic[i].x, 1.0f, g_traffic[i].z, 2.2f, 1.6f, 4.8f, 0.0f);
+}
 }
 }
 } // namespace
