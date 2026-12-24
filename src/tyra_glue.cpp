@@ -98,7 +98,7 @@ void tyra_glue_init() {
       dmaKit_chan_init(DMA_CHANNEL_GIF);
       gsKit_init_screen(gsGlobal);
       gsKit_mode_switch(gsGlobal, GS_ONESHOT);
-      if (gsGlobal->Test) { gsGlobal->Test->ZTE = GS_SETTING_OFF; gsGlobal->Test->ZTST = GS_ZTST_ALWAYS; }
+      if (gsGlobal->Test) { gsGlobal->Test->ZTE = GS_SETTING_OFF; gsGlobal->Test->ZTST = 1; }
     }
   } SifInitRpc(0); g_tri_count=0; g_frame_open=false; printf("[TYRA GLUE] OK\n"); }
 void tyra_glue_poll_input(InputState* o) { if(!o)return; memset(o,0,sizeof(*o)); o->move_z=1; o->cross=o->triangle=o->pedal=true; }
